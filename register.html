@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daftar - ALI SMART TECH</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f4f6f9;
+}
+
+.container{
+    max-width:500px;
+    margin:50px auto;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.card h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.card input{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    box-sizing:border-box;
+}
+
+.card button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#0066ff;
+    color:white;
+    cursor:pointer;
+}
+
+.card button:hover{
+    background:#0050cc;
+}
+
+p{
+    text-align:center;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+    <h2>Daftar Akun</h2>
+
+   <form onsubmit="registerUser(event)">
+
+        <input type="text"
+               name="nama"
+               placeholder="Nama Lengkap"
+               required>
+
+        <input type="text"
+               name="username"
+               placeholder="Username"
+               required>
+
+        <input type="email"
+               name="email"
+               placeholder="Email"
+               required>
+
+        <input type="tel"
+               name="nohp"
+               placeholder="Nomor HP"
+               required>
+
+        <input type="password"
+               name="password"
+               placeholder="Password"
+               required>
+
+        <input type="password"
+               name="confirm_password"
+               placeholder="Konfirmasi Password"
+               required>
+
+        <button type="submit">
+            Daftar
+        </button>
+
+    </form>
+
+    <p>
+        Sudah punya akun?
+        <a href="login.html">Login</a>
+    </p>
+
+</div>
+
+</div>
+
+<script>
+
+function registerUser(event){
+
+    event.preventDefault();
+
+    const nama =
+    document.querySelector('input[name="nama"]').value;
+
+    const email =
+    document.querySelector('input[name="email"]').value;
+
+    const password =
+    document.querySelector('input[name="password"]').value;
+
+    const confirmPassword =
+    document.querySelector('input[name="confirm_password"]').value;
+
+    if(password !== confirmPassword){
+
+        alert("Konfirmasi password tidak cocok!");
+        return;
+    }
+
+    localStorage.setItem("nama", nama);
+    localStorage.setItem("email", email);
+    localStorage.setItem("password", password);
+
+    alert("Pendaftaran berhasil!");
+
+    window.location.href = "login.html";
+
+}
+
+</script>
+</body>
+</html>

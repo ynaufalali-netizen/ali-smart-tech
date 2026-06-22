@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALI-SMART-TECH</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <a href="#" class="logo-text">ALI<span>SMART</span>TECH</a> 
+        </div>
+        <nav>
+            <a href="#manajemen-team">Manajemen PhoneCell</a>
+            <a href="#kategori-target">Kategori</a>
+            <a href="produk-grid">Pasang Iklan</a>
+            <div id="akunArea">
+
+                <a href="login.html">Login</a>
+                
+            </div>
+        </nav>
+    </header>
+
+    <section class="search-section">
+        <div class="search-container">
+            
+            <div class="search-content">
+                <h1>Temukan Gadget Pintar Impianmu</h1>
+                <p class="search-subtext">
+                    Selamat datang di ALI-SMART-TECH. Tempat terbaik untuk mencari smartphone original, 
+                    spesifikasi gahar, dan harga yang bersahabat. Cari ponsel favoritmu sekarang juga!
+                </p>
+                
+                <form class="search-form" onsubmit="cariProduk(event)">
+    
+                        <input
+                            id="searchInput"
+                            list="saran-produk"
+                            type="text"
+                            placeholder="Cari merk atau tipe HP (misal: iPhone 15, Samsung S24)..."
+                        >
+
+                        <datalist id="saran-produk">
+                            <option value="iPhone">
+                            <option value="Samsung">
+                            <option value="Xiaomi">
+                            <option value="Infinix">
+                            <option value="Huawei">
+                            <option value="Realme">
+                            <option value="Vivo">
+                            <option value="Oppo">
+                        </datalist>
+
+                        <button type="submit">Cari</button>
+
+                    </form>
+                
+                <div class="popular-tags">
+                    <span>Populer:</span>
+
+                    <a href="javascript:void(0)" onclick="bukaKategori('iphone-card','iphone-produk')">
+                        iPhone
+                    </a>
+
+                    <a href="javascript:void(0)" onclick="bukaKategori('samsung-card','samsung-produk')">
+                        Samsung
+                    </a>
+
+                    <a href="javascript:void(0)" onclick="bukaKategori('xiaomi-card','xiaomi-produk')">
+                        Xiaomi
+                    </a>
+
+                    <a href="javascript:void(0)" onclick="bukaKategori('infinix-card','infinix-produk')">
+                        Infinix
+                    </a>
+                </div>
+            </div>
+
+            <div class="search-image">
+                <img src="hero-phone..jfif" alt="Rekomendasi Smartphone Terbaru">
+            </div>
+
+        </div>
+    </section>
+
+   <section class="kategori-section" id="kategori-target">
+    <h2>Kategori Produk Terpopuler</h2>
+
+    <div class="kategori-grid">
+
+            <div id="iphone-card" class="kategori-card" onclick="toggleProduk('iphone-produk')">
+                <img src="logo_iphone.png" alt="Apple">
+                <h3>iPhone</h3>
+            </div>
+
+            <div id="iphone-produk" class="kategori-dropdown-full">
+
+                <div class="produk-item">
+                    <img src="iphone13.jpg" alt="iPhone 13">
+                    <div class="produk-info">
+                        <h4>iPhone 13</h4>
+                        <p>Chip A15 Bionic</p>
+                        <p>RAM 4GB | ROM 128GB</p>
+                        <p>Harga: Rp 7.500.000</p>
+                    </div>
+                </div>
+
+                <div class="produk-item">
+                    <img src="iphone14.jpg" alt="iPhone 14">
+                    <div class="produk-info">
+                        <h4>iPhone 14</h4>
+                        <p>Chip A15 Bionic</p>
+                        <p>RAM 6GB | ROM 128GB</p>
+                        <p>Harga: Rp 9.500.000</p>
+                    </div>
+                </div>
+
+                <div class="produk-info">
+                    <h4>iPhone 15</h4>
+                    <p>Chip A16 Bionic</p>
+                    <p>RAM 6GB | ROM 256GB</p>
+                    <p>Dynamic Island</p>
+                    <p>Harga: Rp 12.000.000</p>
+                </div>
+                </div>
+
+            </div>
+
+           <div id="samsung-card" class="kategori-card" onclick="toggleProduk('samsung-produk')">
+            <img src="logo_samsung.png" alt="Samsung">
+            <h3>Samsung</h3>
+            </div>
+
+            <div id="samsung-produk" class="kategori-dropdown-full">
+
+                    <div class="produk-item">
+                        <img src="s23ultra.jpg" alt="">
+                        <div class="produk-info">
+                            <h4>Samsung Galaxy S23 Ultra</h4>
+                            <p>Snapdragon 8 Gen 2</p>
+                            <p>RAM 12GB | ROM 256GB</p>
+                            <p>Harga: Rp 12.000.000</p>
+                        </div>
+                    </div>
+
+                    <div class="produk-item">
+                        <img src="s24ultra.jpg" alt="">
+                        <div class="produk-info">
+                            <h4>Samsung Galaxy S24 Ultra</h4>
+                            <p>Snapdragon 8 Gen 3</p>
+                            <p>RAM 12GB | ROM 512GB</p>
+                            <p>Harga: Rp 16.000.000</p>
+                        </div>
+                    </div>
+                </div>
+
+            <div class="kategori-card" onclick="toggleProduk('huawei-produk')">
+                <img src="logo_huawei.jfif" alt="Huawei">
+                <h3>Huawei</h3>
+            </div>
+
+            <div id="huawei-produk" class="kategori-dropdown-full">
+
+                    <div class="produk-item">
+                        <img src="pura70.jpg" alt="">
+                        <div class="produk-info">
+                            <h4>Huawei Pura 70 Pro</h4>
+                            <p>Kirin 9010</p>
+                            <p>RAM 12GB | ROM 512GB</p>
+                            <p>Harga: Rp 12.500.000</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            <div class="kategori-card" onclick="toggleProduk('realme-produk')">
+                <img src="logo_realme.jfif" alt="Realme">
+                <h3>Realme</h3>
+            </div>
+
+            <div id="realme-produk" class="kategori-dropdown-full">
+
+                <div class="produk-item">
+                    <img src="realmegt6.jpg" alt="">
+                    <div class="produk-info">
+                        <h4>Realme GT 6</h4>
+                        <p>Snapdragon 8s Gen 3</p>
+                        <p>RAM 12GB | ROM 256GB</p>
+                        <p>Harga: Rp 7.500.000</p>
+                    </div>
+                </div>
+
+            </div>
+
+           <div class="kategori-card" onclick="toggleProduk('vivo-produk')">
+                <img src="logo_vivo.png" alt="Vivo">
+                <h3>Vivo</h3>
+            </div>
+
+            <div id="vivo-produk" class="kategori-dropdown-full">
+
+                <div class="produk-item">
+                    <img src="vivox100.jpg" alt="">
+                    <div class="produk-info">
+                        <h4>Vivo X100 Pro</h4>
+                        <p>Dimensity 9300</p>
+                        <p>RAM 16GB | ROM 512GB</p>
+                        <p>Harga: Rp 13.000.000</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="kategori-card" onclick="toggleProduk('oppo-produk')">
+                <img src="logo_oppo.png" alt="Oppo">
+                <h3>Oppo</h3>
+            </div>
+
+            <div id="oppo-produk" class="kategori-dropdown-full">
+
+                    <div class="produk-item">
+                        <img src="findx8.jpg" alt="">
+                        <div class="produk-info">
+                            <h4>Oppo Find X8</h4>
+                            <p>Dimensity 9400</p>
+                            <p>RAM 12GB | ROM 512GB</p>
+                            <p>Harga: Rp 14.000.000</p>
+                        </div>
+                    </div>
+
+            </div>
+
+           <div id="xiaomi-card" class="kategori-card" onclick="toggleProduk('xiaomi-produk')">
+                 <img src="logo_xiaomi.png" alt="Xiaomi">
+               <h3>Xiaomi</h3>
+            </div>
+
+                <div id="xiaomi-produk" class="kategori-dropdown-full">
+
+                    <div class="produk-item">
+                        <img src="xiaomi13t.jpg" alt="">
+                        <div class="produk-info">
+                            <h4>Xiaomi 13T</h4>
+                            <p>Dimensity 8200 Ultra</p>
+                            <p>RAM 12GB | ROM 256GB</p>
+                            <p>Harga: Rp 5.500.000</p>
+                        </div>
+                    </div>
+
+                    <div class="produk-item">
+                        <img src="xiaomi14.jpg" alt="">
+                        <div class="produk-info">
+                            <h4>Xiaomi 14</h4>
+                            <p>Snapdragon 8 Gen 3</p>
+                            <p>RAM 12GB | ROM 512GB</p>
+                            <p>Harga: Rp 10.500.000</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            <div id="infinix-card" class="kategori-card" onclick="toggleProduk('infinix-produk')">
+                <img src="logo_infinix.png" alt="Infinix">
+                <h3>Infinix</h3>
+            </div>
+
+                    <div id="infinix-produk" class="kategori-dropdown-full">
+
+                        <div class="produk-item">
+                            <img src="gt20pro.jpg" alt="">
+                            <div class="produk-info">
+                                <h4>Infinix GT 20 Pro</h4>
+                                <p>Dimensity 8200 Ultimate</p>
+                                <p>RAM 12GB | ROM 256GB</p>
+                                <p>Harga: Rp 4.500.000</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+        </div>
+    </section>
+
+    <main class="produk-hot">
+    <h2>Produk Ter-Hot</h2>
+
+    <div class="produk-grid">
+
+        <article>
+            <h3>iPhone 13 128GB</h3>
+            <p>Harga: Rp 7.500.000</p>
+            <p>Kondisi: Bekas Mulus</p>
+            <p>Lokasi: Medan</p>
+            <button onclick="location.href='detail.html?produk=iphone13'">
+                Lihat Detail
+            </button>
+        </article>
+
+        <article>
+            <h3>Samsung S23 Ultra</h3>
+            <p>Harga: Rp 12.000.000</p>
+            <p>Kondisi: Like New</p>
+            <p>Lokasi: Jakarta</p>
+            <button onclick="location.href='detail.html?produk=s23ultra'">
+                Lihat Detail
+            </button>
+        </article>
+
+        <article>
+            <h3>Xiaomi 13T</h3>
+            <p>Harga: Rp 5.500.000</p>
+            <p>Kondisi: Bekas</p>
+            <p>Lokasi: Bandung</p>
+           <button onclick="location.href='detail.html?produk=xiaomi13t'">
+                Lihat Detail
+            </button>
+        </article>
+
+         </div>
+        </main>
+    <div class="info-container">
+        
+        <aside class="seller-info">
+            <h2>Informasi Penjual</h2>
+            <div class="seller-profile">
+                <div class="seller-avatar">📱</div>
+                <div class="seller-detail">
+                    <h3>ALI-SMART-TECH</h3>
+                    <p class="status-badge">✔ Terverifikasi</p>
+                </div>
+            </div>
+            <p class="seller-desc">Forum penjualan ponsel terpercaya sejak 2024. Melayani pengiriman ke seluruh Indonesia dengan garansi resmi.</p>
+        </aside>
+
+        <section class="management-team" id="manajemen-team">
+            <h2>Manajemen PhoneCell</h2>
+            <p class="instruction">Silakan klik pada kartu untuk melihat pesan dari manajemen.</p>
+            
+            <div class="team-grid">
+                <div class="team-card clickable-card" onclick="showTeamMessage('CEO')">
+                    <div class="team-photo">👨‍💼</div>
+                    <h3>Naufal Ali</h3>
+                    <p class="role">Chief Executive Officer (CEO)</p>
+                    <p class="bio">Fokus mengembangkan visi PhoneCell untuk menghadirkan teknologi terbaik bagi masyarakat.</p>
+                </div>
+
+                <div class="team-card clickable-card" onclick="showTeamMessage('CFO')">
+                    <div class="team-photo">👩‍💼</div>
+                    <h3>Rafanda Naya Anindita</h3>
+                    <p class="role">Chief Financial Officer (CFO)</p>
+                    <p class="bio">Mengatur strategi keuangan perusahaan agar tetap sehat dan mampu memberikan harga termurah.</p>
+                </div>
+            </div>
+        </div>
+        </section>
+
+        </div>
+
+        <div id="popupDetail" class="popup-detail">
+
+    <div class="popup-content">
+
+        <span class="close-popup"
+        onclick="tutupDetail()">&times;</span>
+
+        <h2 id="detailNama"></h2>
+
+        <p id="detailChip"></p>
+        <p id="detailRam"></p>
+        <p id="detailRom"></p>
+        <p id="detailHarga"></p>
+        <p id="detailKondisi"></p>
+        <p id="detailLokasi"></p>
+
+    </div>
+
+</div>
+
+    <footer>
+        <p>© 2026 Forum Jual Beli HP - ALI-SMART-TECH</p>
+    </footer>
+
+    <script>
+    function showTeamMessage(jabatan) {
+        if (jabatan === 'CEO') {
+            alert(
+                "Pesan dari Naufal Ali(CEO):\n\n" +
+                "\"Terima kasih telah berkunjung ke PhoneCell! Kami berkomitmen untuk selalu menghadirkan smartphone original, bergaransi resmi, dengan pelayanan terbaik di Indonesia. Selamat berbelanja!\""
+            );
+        } else if (jabatan === 'CFO') {
+            alert(
+                "Pesan dari Rafanda Naya Anindita(CFO):\n\n" +
+                "\"Di PhoneCell, kami memastikan setiap rupiah yang Anda keluarkan sebanding dengan kualitas yang didapatkan. Jangan lewatkan promo cashback dan gratis ongkir minggu ini!\""
+            );
+        }
+    }
+
+    function toggleProduk(id){
+
+    document.querySelectorAll('.kategori-dropdown-full')
+    .forEach(el => {
+        if(el.id !== id){
+            el.style.display = "none";
+        }
+    });
+
+    const target = document.getElementById(id);
+
+    if(target.style.display === "block"){
+        target.style.display = "none";
+    }else{
+        target.style.display = "block";
+    }
+
+}
+
+
+function bukaKategori(cardId, produkId){
+
+    document.querySelectorAll('.kategori-dropdown-full')
+    .forEach(el=>{
+        el.style.display = "none";
+    });
+
+    const dropdown = document.getElementById(produkId);
+    dropdown.style.display = "block";
+
+    setTimeout(() => {
+        document.getElementById(cardId).scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }, 100);
+}
+
+function cariProduk(event){
+
+    event.preventDefault();
+
+    const keyword = document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase()
+        .trim();
+
+    const dataProduk = {
+        iphone: {
+            card: "iphone-card",
+            produk: "iphone-produk"
+        },
+        samsung: {
+            card: "samsung-card",
+            produk: "samsung-produk"
+        },
+        xiaomi: {
+            card: "xiaomi-card",
+            produk: "xiaomi-produk"
+        },
+        infinix: {
+            card: "infinix-card",
+            produk: "infinix-produk"
+        },
+        oppo: {
+            card: null,
+            produk: "oppo-produk"
+        },
+        vivo: {
+            card: null,
+            produk: "vivo-produk"
+        },
+        realme: {
+            card: null,
+            produk: "realme-produk"
+        },
+        huawei: {
+            card: null,
+            produk: "huawei-produk"
+        }
+    };
+
+    for(const merk in dataProduk){
+
+        if(keyword.includes(merk)){
+
+            document
+            .querySelectorAll('.kategori-dropdown-full')
+            .forEach(el=>{
+                el.style.display = "none";
+            });
+
+            const target =
+            document.getElementById(dataProduk[merk].produk);
+
+            target.style.display = "block";
+
+            target.scrollIntoView({
+                behavior:"smooth",
+                block:"center"
+            });
+
+            return;
+        }
+    }
+
+    alert("Produk tidak ditemukan.");
+}
+
+function lihatDetail(
+nama,
+chip,
+ram,
+rom,
+harga,
+kondisi,
+lokasi
+){
+
+document.getElementById("detailNama").innerText =
+nama;
+
+document.getElementById("detailChip").innerText =
+"Chipset : " + chip;
+
+document.getElementById("detailRam").innerText =
+ram;
+
+document.getElementById("detailRom").innerText =
+rom;
+
+document.getElementById("detailHarga").innerText =
+"Harga : " + harga;
+
+document.getElementById("detailKondisi").innerText =
+"Kondisi : " + kondisi;
+
+document.getElementById("detailLokasi").innerText =
+"Lokasi : " + lokasi;
+
+document.getElementById("popupDetail")
+.style.display = "block";
+
+}
+
+function tutupDetail(){
+
+document.getElementById("popupDetail")
+.style.display = "none";
+
+}
+
+function lihatDetail(
+nama,
+chip,
+ram,
+rom,
+harga,
+kondisi,
+lokasi
+){
+
+document.getElementById("detailNama").innerText =
+nama;
+
+document.getElementById("detailChip").innerText =
+"Chipset : " + chip;
+
+document.getElementById("detailRam").innerText =
+ram;
+
+document.getElementById("detailRom").innerText =
+rom;
+
+document.getElementById("detailHarga").innerText =
+"Harga : " + harga;
+
+document.getElementById("detailKondisi").innerText =
+"Kondisi : " + kondisi;
+
+document.getElementById("detailLokasi").innerText =
+"Lokasi : " + lokasi;
+
+document.getElementById("popupDetail")
+.style.display = "block";
+
+}
+
+function tutupDetail(){
+
+document.getElementById("popupDetail")
+.style.display = "none";
+
+}
+
+const isLogin =
+localStorage.getItem("isLogin");
+
+const username =
+localStorage.getItem("username");
+
+const akunArea =
+document.getElementById("akunArea");
+
+if(isLogin === "true"){
+
+    akunArea.innerHTML = `
+
+        <div class="user-menu">
+
+            <div class="user-avatar">
+                ${username.charAt(0).toUpperCase()}
+            </div>
+
+            <span>${username}</span>
+
+            <button
+            class="logout-btn"
+            onclick="logoutUser()">
+            Logout
+            </button>
+
+        </div>
+
+    `;
+
+    setTimeout(()=>{
+
+        alert("Selamat datang kembali, " + username + "!");
+
+    },300);
+
+}
+
+function logoutUser(){
+
+    localStorage.removeItem("isLogin");
+    localStorage.removeItem("username");
+
+    location.reload();
+
+}
+
+</script>
+
+</body>
+</html>

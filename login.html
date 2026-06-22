@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - ALI SMART TECH</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f4f6f9;
+}
+
+.container{
+    max-width:450px;
+    margin:80px auto;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.card h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.card input{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    box-sizing:border-box;
+}
+
+.card button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#0066ff;
+    color:white;
+    cursor:pointer;
+}
+
+.card button:hover{
+    background:#0050cc;
+}
+
+p{
+    text-align:center;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+    <h2>Login</h2>
+
+   <form onsubmit="loginUser(event)">
+
+        <input type="email"
+               name="email"
+               placeholder="Masukkan Email"
+               required>
+
+        <input type="password"
+               name="password"
+               placeholder="Masukkan Password"
+               required>
+
+        <button type="submit">
+            Login
+        </button>
+
+    </form>
+
+    <p>
+        Belum punya akun?
+        <a href="register.html">Daftar</a>
+    </p>
+
+</div>
+
+
+</div>
+
+
+<script>
+
+function loginUser(event){
+
+    event.preventDefault();
+
+    const email =
+    document.querySelector('input[name="email"]').value;
+
+    const password =
+    document.querySelector('input[name="password"]').value;
+
+   const savedEmail =
+localStorage.getItem("email");
+
+const savedPassword =
+localStorage.getItem("password");
+
+if(
+    email === savedEmail &&
+    password === savedPassword
+){
+
+    const nama =
+    localStorage.getItem("nama");
+
+    localStorage.setItem("isLogin","true");
+    localStorage.setItem("username",nama);
+
+    alert("Login berhasil!");
+
+    window.location.href="index.html";
+
+}else{
+
+    alert("Email atau password salah!");
+
+}
+
+        const username =
+        email.split("@")[0];
+
+        localStorage.setItem("isLogin","true");
+        localStorage.setItem("username",username);
+
+        alert("Login berhasil!");
+
+        window.location.href="index.html";
+    }
+
+
+</script>
+</body>
+</html>

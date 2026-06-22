@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Detail Produk</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    padding:30px;
+}
+
+.detail-container{
+    max-width:1000px;
+    margin:auto;
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+.detail-gambar img{
+    width:100%;
+    border-radius:15px;
+}
+
+.detail-info h1{
+    margin-bottom:20px;
+    color:#1e293b;
+}
+
+.detail-info p{
+    margin-bottom:12px;
+    color:#475569;
+    font-size:17px;
+}
+
+.harga{
+    color:#16a34a !important;
+    font-size:28px !important;
+    font-weight:bold;
+}
+
+.btn-wa{
+    display:inline-block;
+    margin-top:20px;
+    padding:15px 25px;
+    background:#25D366;
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+.btn-wa:hover{
+    background:#1da851;
+}
+
+.btn-kembali{
+    display:inline-block;
+    margin-bottom:25px;
+    text-decoration:none;
+    color:#2563eb;
+    font-weight:bold;
+}
+
+@media(max-width:768px){
+
+.detail-container{
+    grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<a href="index.html" class="btn-kembali">
+← Kembali ke Beranda
+</a>
+
+<div class="detail-container">
+
+    <div class="detail-gambar">
+        <img id="fotoProduk">
+    </div>
+
+    <div class="detail-info">
+
+        <h1 id="namaProduk"></h1>
+
+        <p id="chipset"></p>
+
+        <p id="ram"></p>
+
+        <p id="rom"></p>
+
+        <p class="harga" id="harga"></p>
+
+        <p id="kondisi"></p>
+
+        <p id="lokasi"></p>
+
+        <a
+        id="btnWa"
+        class="btn-wa"
+        target="_blank">
+        Pesan via WhatsApp
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+const daftarProduk = {
+
+iphone13:{
+nama:"iPhone 13",
+foto:"iphone13.jpg",
+chipset:"Chip A15 Bionic",
+ram:"RAM 4GB",
+rom:"ROM 128GB",
+harga:"Rp 7.500.000",
+kondisi:"Bekas Mulus",
+lokasi:"Medan"
+},
+
+s23ultra:{
+nama:"Samsung Galaxy S23 Ultra",
+foto:"s23ultra.jpg",
+chipset:"Snapdragon 8 Gen 2",
+ram:"RAM 12GB",
+rom:"ROM 256GB",
+harga:"Rp 12.000.000",
+kondisi:"Like New",
+lokasi:"Jakarta"
+},
+
+xiaomi13t:{
+nama:"Xiaomi 13T",
+foto:"xiaomi13t.jpg",
+chipset:"Dimensity 8200 Ultra",
+ram:"RAM 12GB",
+rom:"ROM 256GB",
+harga:"Rp 5.500.000",
+kondisi:"Bekas",
+lokasi:"Bandung"
+}
+
+};
+
+const params =
+new URLSearchParams(window.location.search);
+
+const produkId =
+params.get("produk");
+
+const produk =
+daftarProduk[produkId];
+
+if(produk){
+
+document.getElementById("fotoProduk").src =
+produk.foto;
+
+document.getElementById("namaProduk").innerText =
+produk.nama;
+
+document.getElementById("chipset").innerText =
+produk.chipset;
+
+document.getElementById("ram").innerText =
+produk.ram;
+
+document.getElementById("rom").innerText =
+produk.rom;
+
+document.getElementById("harga").innerText =
+produk.harga;
+
+document.getElementById("kondisi").innerText =
+"Kondisi : " + produk.kondisi;
+
+document.getElementById("lokasi").innerText =
+"Lokasi : " + produk.lokasi;
+
+document.getElementById("btnWa").href =
+`https://wa.me/6281234567890?text=Halo, saya tertarik dengan ${produk.nama}. Apakah masih tersedia?`;
+
+}
+
+</script>
+
+</body>
+</html>

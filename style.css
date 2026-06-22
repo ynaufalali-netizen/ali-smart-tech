@@ -1,0 +1,804 @@
+/* ==========================================================================
+   1. RESET & DASAR (GLOBAL STYLES)
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f4f7fb;
+    color: #333;
+}
+
+/* ==========================================================================
+   2. HEADER & NAVIGASI
+   ========================================================================== */
+header {
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Logo Teks Modern (ALI-SMART-TECH) */
+.logo-text {
+    font-size: 26px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: 1.5px;
+    color: #00bcd4; 
+    transition: color 0.3s ease;
+}
+
+.logo-text span {
+    color: #ffffff;
+    background-color: #ff5722;
+    padding: 4px 10px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(255, 87, 34, 0.4);
+    margin: 0 4px;
+}
+
+.logo-text:hover {
+    color: #b2ebf2;
+}
+
+/* Menu Navigasi */
+nav {
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Navigasi - Efek Hover & Klik */
+nav a:hover {
+    background: #38bdf8;
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(56, 189, 248, 0.4);
+}
+
+nav a:active {
+    transform: scale(0.95);
+    background: #0284c7;
+}
+
+/* Navigasi - Kilauan Garis Modern */
+nav a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: 0.5s;
+}
+
+nav a:hover::before {
+    left: 100%;
+}
+
+/* Navigasi - Tombol Spesifik Pasang Iklan (Anak ke-3) */
+nav a:nth-child(3) {
+    background: #22c55e;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(34, 197, 94, 0.3);
+}
+
+nav a:nth-child(3):hover {
+    background: #16a34a;
+    box-shadow: 0 8px 20px rgba(34, 197, 94, 0.5);
+}
+
+/* ==========================================================================
+   3. SECTION PENCARIAN (HERO BANNER)
+   ========================================================================== */
+.search-section {
+    background: linear-gradient(135deg, #1a2a3a, #2c3e50);
+    padding: 60px 8%;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1200px;
+    gap: 40px;
+}
+
+.search-content {
+    flex: 1;
+    min-width: 300px;
+    text-align: left;
+}
+
+.search-content h1 {
+    font-size: 38px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    line-height: 1.2;
+    color: #00bcd4;
+}
+
+.search-subtext {
+    font-size: 16px;
+    color: #b2ebf2;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* Form Pencarian */
+.search-form {
+    display: flex;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.search-form input {
+    flex: 1;
+    padding: 15px 20px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: #333;
+    background-color: #ffffff;
+    transition: all 0.3s ease;
+}
+
+.search-form button {
+    background-color: #ff5722;
+    color: white;
+    border: none;
+    padding: 0 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.search-form button:hover {
+    background-color: #e64a19;
+    transform: none; /* Reset dari css lama agar tidak merusak kesatuan form */
+}
+
+.search-form button:active {
+    transform: scale(0.98);
+}
+
+/* Tag Populer */
+.popular-tags {
+    font-size: 14px;
+    color: #80deea;
+}
+
+.popular-tags a {
+    color: #ffffff;
+    text-decoration: none;
+    margin-left: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+
+.popular-tags a:hover {
+    background: #00bcd4;
+}
+
+/* Komponen Gambar Pendukung */
+.search-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 300px;
+}
+
+.search-image img {
+    max-width: 100%;
+    height: auto;
+    max-height: 350px;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* ==========================================================================
+   4. SECTION KATEGORI BRANDS
+   ========================================================================== */
+.kategori-section {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 40px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #f6f4fa, #ada7fd, #9380fd, #5456fa);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.kategori-section h2 {
+    text-align: center;
+    font-size: 32px;
+    color: #1e3a8a;
+    margin-bottom: 35px;
+}
+
+.kategori-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.kategori-card {
+    background: rgb(243, 243, 243);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid #04ff43;
+}
+
+.kategori-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(59, 130, 246, 0.2);
+    background: linear-gradient(135deg, #00c6f8, #ffffff);
+}
+
+.kategori-card img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+}
+
+.kategori-card:hover img {
+    transform: scale(1.1);
+}
+
+.kategori-card h3 {
+    font-size: 22px;
+    color: #1e293b;
+    font-weight: 600;
+}
+
+.kategori-card:active {
+    transform: scale(0.97);
+}
+
+/* ==========================================================================
+   5. SECTION PRODUK HOT
+   ========================================================================== */
+.produk-hot {
+    max-width: 1300px;
+    margin: 60px auto;
+    padding: 50px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ffecd2, #fcb69f, #ffe8cc, #fff7ed);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, .08);
+}
+
+.produk-hot h2 {
+    text-align: center;
+    font-size: 38px;
+    color: #7c2d12;
+    margin-bottom: 30px;
+}
+
+.produk-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.produk-grid article {
+    background: white;
+    padding: 30px;
+    border-radius: 24px;
+    transition: .35s;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .08);
+    border: 1px solid rgba(255, 255, 255, .4);
+}
+
+.produk-grid article:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(251, 146, 60, .25);
+    background: linear-gradient(135deg, #ffffff, #fff7ed);
+}
+
+.produk-grid article h3 {
+    font-size: 24px;
+    color: #1e293b;
+    margin-bottom: 15px;
+}
+
+.produk-grid article p {
+    margin-bottom: 10px;
+    color: #475569;
+    font-size: 16px;
+}
+
+.produk-grid article button {
+    margin-top: 15px;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    background: linear-gradient(135deg, #f97316, #fb923c);
+    transition: .3s;
+}
+
+.produk-grid article button:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #ea580c, #f97316);
+    box-shadow: 0 10px 25px rgba(249, 115, 22, .35);
+}
+
+.produk-grid article button:active {
+    transform: scale(.96);
+}
+/* ==========================================================================
+   6. CONTAINER STRUKTUR BAWAH (SELLER & MANAJEMEN)
+   ========================================================================== */
+.info-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 40px 8%;
+    background-color: #f9fbfd;
+}
+
+/* Bagian Informasi Penjual (Aside) */
+.seller-info {
+    flex: 1;
+    min-width: 300px;
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border-left: 5px solid #3498db;
+}
+
+.seller-info h2 {
+    font-size: 20px;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+.seller-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.seller-avatar {
+    font-size: 40px;
+    background-color: #ecf0f1;
+    padding: 10px;
+    border-radius: 50%;
+}
+
+.seller-detail h3 {
+    font-size: 18px;
+    color: #333;
+}
+
+.status-badge {
+    display: inline-block;
+    background-color: #2ecc71;
+    color: white;
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.seller-desc {
+    font-size: 14px;
+    color: #7f8c8d;
+    line-height: 1.5;
+}
+
+/* Bagian Manajemen Team (CEO & CFO) */
+.management-team {
+    flex: 2;
+    min-width: 350px;
+}
+
+.management-team h2 {
+    font-size: 22px;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.instruction {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 15px;
+    font-style: italic;
+}
+
+.team-grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.team-card {
+    flex: 1;
+    min-width: 200px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.team-photo {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.team-card h3 {
+    font-size: 16px;
+    color: #2c3e50;
+}
+
+.team-card .role {
+    font-size: 13px;
+    color: #3498db;
+    font-weight: bold;
+    margin: 5px 0 10px 0;
+}
+
+.team-card .bio {
+    font-size: 13px;
+    color: #7f8c8d;
+    line-height: 1.4;
+}
+
+/* Interaktivitas Kartu Manajemen */
+.clickable-card {
+    cursor: pointer;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.clickable-card:hover {
+    transform: translateY(-8px);
+    background: linear-gradient(135deg, #2c3e50, #34495e);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.clickable-card:hover h3 {
+    color: #ffffff;
+}
+
+.clickable-card:hover .role {
+    color: #3498db;
+}
+
+.clickable-card:hover .bio {
+    color: #bdc3c7;
+}
+
+.clickable-card:active {
+    transform: translateY(-2px) scale(0.98);
+}
+
+/* ==========================================================================
+   7. FOOTER
+   ========================================================================== */
+footer {
+    text-align: center;
+    padding: 25px;
+    background-color: #0f172a;
+    color: white;
+    font-size: 15px;
+}
+
+/* ==========================================================================
+   8. MEDIA QUERIES (RESPONSIVE DESIGN)
+   ========================================================================== */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .search-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .search-content {
+        text-align: center;
+    }
+
+    .search-form {
+        flex-direction: column;
+        gap: 10px;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .search-form input {
+        border-radius: 8px;
+        width: 100%;
+        padding: 15px;
+    }
+
+    .search-form button {
+        padding: 15px;
+        border-radius: 8px;
+        width: 100%;
+    }
+
+    .kategori-section {
+        padding: 25px;
+    }
+
+    .kategori-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .produk-hot {
+        padding: 25px;
+    }
+
+    .produk-hot h2 {
+        font-size: 28px;
+    }
+
+    .info-container {
+        flex-direction: column;
+    }
+}
+
+.kategori-grid{
+    align-items:start;
+}
+
+.kategori-dropdown-full{
+    grid-column:1 / -1;
+    display:none;
+    background:#fff;
+    border-radius:20px;
+    padding:20px;
+    margin-top:5px;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+} 
+
+.produk-item{
+    display:flex;
+    gap:20px;
+    align-items:center;
+    padding:15px 0;
+    border-bottom:1px solid #eee;
+}
+
+.produk-item:last-child{
+    border-bottom:none;
+}
+
+.produk-item img{
+    width:100px;
+    height:100px;
+    object-fit:contain;
+}
+
+.produk-info h4{
+    color:#1e293b;
+    margin-bottom:5px;
+}
+
+.produk-info p{
+    color:#475569;
+    margin:2px 0;
+}
+
+.kategori-card{
+    scroll-margin-top:120px;
+}
+
+.form-section{
+    padding:60px 20px;
+    background:#f5f5f5;
+}
+
+.form-container{
+    max-width:500px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.form-container h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.input-group{
+    margin-bottom:15px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+.input-group input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    box-sizing:border-box;
+}
+
+.form-container button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#0066ff;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.form-container button:hover{
+    background:#004ecc;
+}
+
+.popup-detail{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.6);
+    z-index:9999;
+}
+
+.popup-content{
+    background:white;
+    width:90%;
+    max-width:500px;
+    margin:100px auto;
+    padding:30px;
+    border-radius:20px;
+    position:relative;
+    animation:muncul .3s ease;
+}
+
+.popup-content h2{
+    margin-bottom:20px;
+    color:#1e293b;
+}
+
+.popup-content p{
+    margin-bottom:10px;
+    color:#475569;
+}
+
+.close-popup{
+    position:absolute;
+    right:20px;
+    top:15px;
+    font-size:30px;
+    cursor:pointer;
+}
+
+@keyframes muncul{
+    from{
+        transform:translateY(-20px);
+        opacity:0;
+    }
+    to{
+        transform:translateY(0);
+        opacity:1;
+    }
+}
+
+.user-menu{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    height:48px;
+}
+
+.user-avatar{
+    width:38px;
+    height:38px;
+
+    border-radius:50%;
+
+    background:#2563eb;
+    color:white;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-weight:bold;
+
+    flex-shrink:0;
+}
+
+.logout-btn{
+    height:38px;
+    padding:0 15px;
+
+    border:none;
+
+    background:#ef4444;
+    color:white;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    display:flex;
+    align-items:center;
+}
+
+#akunArea{
+    display:flex;
+    align-items:center;
+}

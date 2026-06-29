@@ -12,10 +12,15 @@
         <div class="logo-container">
             <a href="#" class="logo-text">ALI<span>SMART</span>TECH</a> 
         </div>
-        <nav>
+
+        <button class="menu-toggle" onclick="toggleMenu()">
+             ☰
+        </button>
+
+        <nav id="navbar">
             <a href="#manajemen-team">Manajemen PhoneCell</a>
-            <a href="#kategori-target">Kategori</a>
-            <a href="produk-grid">Pasang Iklan</a>
+            <a href="#kategori-target">Kategori</a>          
+            <a href="tentang-kami.html">tentang kami</a>
             <div id="akunArea">
 
                 <a href="login.html">Login</a>
@@ -640,6 +645,18 @@ function logoutUser(){
 
     location.reload();
 
+}
+
+function toggleMenu(){
+
+    document
+    .getElementById("navbar")
+    .classList.toggle("active");
+
+}
+
+function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("active");
 }
 
 </script>
